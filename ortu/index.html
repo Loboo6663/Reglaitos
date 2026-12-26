@@ -87,7 +87,7 @@ h1{font-size:clamp(76px,25vw,120px);line-height:.85;text-shadow:0 5px 0 var(--g)
 /* ====== PARA CAMBIAR FÁCIL ====== */
 const MENSAJE='Esto es un juego pero yo se que esto se hara realidad';
 const EQUIPO={c1:'#f27a1a',c2:'#17171b',pan:'#17171b'},DORSAL='23'; // naranja y negra
-const FRASE='Es que soy muy bueno',LIGAR='Ortu denominas, y tu estas nominada';
+const FRASE='Es que soy muy bueno';
 
 const FRASES=['Esto lo hago dormido','¿Lo habéis grabado?','Normal, si la he tirado yo','El portero ya me conoce','Que alguien me pare','Me aburro de ser tan bueno','Otro día en la oficina','Hoy firmo autógrafos','Si es que me sale solo','Apuntad: golazo de Ortu',FRASE,'De nada, equipo'];
 let bolsa=[];const frase=()=>{if(!bolsa.length)bolsa=[...FRASES].sort(()=>Math.random()-.5);return bolsa.pop()};
@@ -105,7 +105,7 @@ function tio(c,x,y,o){c.save();c.translate(Math.round(x),Math.round(y));if(o.izq
   R(c,'#0004',-6,-1,13,3);const pa=ca?'#c39a63':k.pan,pl=ca||o.lar?pa:pi;
   R(c,pl,-4,-6,3,6-(s>0?2:0));R(c,pl,2,-6,3,6-(s<0?2:0));if(!ca&&!o.lar){R(c,k.c1,-4,-3-(s>0?1:0),3,2);R(c,k.c1,2,-3-(s<0?1:0),3,2)}
   R(c,ca?'#fff':'#111',-4,-1-(s>0?2:0),3,2);R(c,ca?'#fff':'#111',2,-1-(s<0?2:0),3,2);R(c,pa,-4,-9,9,4);
-  c.translate(0,(o.f||0)&1?-1:0);
+  c.translate(0,((o.f||0)&1?-1:0)+(o.ba||0));
   if(ca){R(c,'#26262c',-6,-19,13,11);R(c,'#55555e',-6,-14,13,6);for(const q of[-16,-12,-10])R(c,'#17171b',-6,q,13,1);R(c,'#a9a9b0',0,-18,1,10);R(c,'#c9c7c2',-4,-20,9,2);if(o.brazo){R(c,'#26262c',-8,-26,3,10);R(c,pi,-8,-28,3,3);R(c,'#26262c',6,-26,3,10);R(c,pi,6,-28,3,3)}}
   else{R(c,k.c1,-5,-19,11,10);if(k==KIT.barca)for(const q of[-5,-1,3])R(c,k.c2,q,-19,2+(q==3?1:0),10);else R(c,k.c2,-5,-19,11,3);R(c,k.c1,-7,-19,2,4);R(c,k.c1,6,-19,2,4);R(c,o.lar?k.c1:pi,-7,-15,2,4);R(c,o.lar?k.c1:pi,6,-15,2,4);if(o.lar){R(c,pi,-7,-11,2,2);R(c,pi,6,-11,2,2)}
     if(o.esp&&o.num){dorsal(c,k==KIT.barca?'#ffd23f':'#1b1440',0,-15,o.num)}}
@@ -117,13 +117,24 @@ function tio(c,x,y,o){c.save();c.translate(Math.round(x),Math.round(y));if(o.izq
   if(o.largo){R(c,h,-6,-29,2,12);R(c,h,5,-29,2,12)}
   c.restore()}
 const ortu=(c,x,y,o)=>tio(c,x,y,{num:DORSAL,...o});
-const VE={dv:{kit:{c1:'#2f5fb0',c2:'#2f5fb0',pan:'#2a2f3d'},pelo:'#3a281e',p2:'#5a4231'},sa:{kit:{c1:'#a9aeb6',c2:'#a9aeb6',pan:'#343b4d'},pelo:'#2c1f1b',p2:'#54392e',largo:1},ma:{kit:{c1:'#fbfbfb',c2:'#fbfbfb',pan:'#2a8f8a'},pelo:'#3a2720',p2:'#60442f'},mi:{kit:{c1:'#1c5f2c',c2:'#1c5f2c',pan:'#222'},pelo:'#8b8b8b',p2:'#aaa',pi:'#d9a07e'},yy:{kit:{c1:'#3c3550',c2:'#3c3550',pan:'#2a2438'},pelo:'#c9c9d2',p2:'#e6e6ee'},pt:{kit:{c1:'#f7f7f7',c2:'#f7f7f7',pan:'#f1f1f1'},pelo:'#4a3a30',p2:'#6d584a',pi:'#d9a07e'}};
-function vec(c,x,y,k,f){c.save();c.translate(Math.round(x),Math.round(y));if(k=='ma'||k=='yy')c.scale(.86,.86);tio(c,0,0,{...VE[k],lar:1,f});c.translate(0,f&1?-1:0);
+const VE={na:{kit:{c1:'#17171b',c2:'#17171b',pan:'#24242b'},pelo:'#2a1b16',p2:'#4a3228',pi:'#f0bf9e'},dv:{kit:{c1:'#2f5fb0',c2:'#2f5fb0',pan:'#2a2f3d'},pelo:'#3a281e',p2:'#5a4231'},sa:{kit:{c1:'#a9aeb6',c2:'#a9aeb6',pan:'#343b4d'},pelo:'#2c1f1b',p2:'#54392e',largo:1},ma:{kit:{c1:'#fbfbfb',c2:'#fbfbfb',pan:'#2a8f8a'},pelo:'#3a2720',p2:'#60442f'},mi:{kit:{c1:'#1c5f2c',c2:'#1c5f2c',pan:'#222'},pelo:'#8b8b8b',p2:'#aaa',pi:'#d9a07e'},yy:{kit:{c1:'#3c3550',c2:'#3c3550',pan:'#2a2438'},pelo:'#c9c9d2',p2:'#e6e6ee'},pt:{kit:{c1:'#f7f7f7',c2:'#f7f7f7',pan:'#f1f1f1'},pelo:'#4a3a30',p2:'#6d584a',pi:'#d9a07e'}};
+function vec(c,x,y,k,f){c.save();c.translate(Math.round(x),Math.round(y));const ba={ma:3,yy:3,na:1}[k]||0;tio(c,0,0,{...VE[k],lar:1,f,ba});c.translate(0,(f&1?-1:0)+ba);
+  if(k=='na'){R(c,'#f0bf9e',-4,-28,9,3);R(c,'#2a1b16',-5,-32,11,4);R(c,'#2a1b16',-5,-28,2,2);R(c,'#2a1b16',4,-28,2,2);R(c,'#6b4a3a',0,-32,1,4);R(c,'#2a1b16',6,-27,3,12);R(c,'#4a3228',7,-25,1,8);R(c,'#d7263d',5,-28,4,2);R(c,'#17110f',-3,-24,2,1);R(c,'#17110f',3,-24,2,1);R(c,'#5d8f7d',-2,-23,1,1);R(c,'#5d8f7d',3,-23,1,1);R(c,'#f0a99a',-4,-22,2,1);R(c,'#f0a99a',4,-22,1,1);R(c,'#cf5f6c',0,-21,2,1);R(c,'#f0bf9e',2,-21,1,1);R(c,'#f2c14e',-6,-21,1,2);R(c,'#f2c14e',6,-21,1,2);R(c,'#f2c14e',-1,-19,1,2);R(c,'#f2c14e',0,-17,1,2);R(c,'#f2c14e',1,-19,1,2);R(c,'#f2c14e',-1,-10,3,2);R(c,'#17171b',0,-10,1,1)}
   if(k=='sa')R(c,'#8c2f4e',-3,-16,7,2);if(k=='ma'){R(c,'#23222a',-1,-19,3,7);R(c,'#f5b83d',0,-17,1,2);for(const x of[-3,2]){R(c,'#dfe7ee',x,-25,3,4);R(c,'#231711',x+1,-24,1,2)}}
   if(k=='mi'){R(c,'#1c5f2c',-6,-31,13,3);R(c,'#ffd23f',1,-17,2,3)}if(k=='yy'){El(c,'#c9c9d2',0,-34,3,3);R(c,'#d9d2c0',-4,-14,9,5)}if(k=='pt'){R(c,'#c02a3a',-5,-11,11,2);El(c,'#e9dcc0',9,-11,2,2)}c.restore()}
 const RIV=[{c1:'#d03a3a',c2:'#f5f5f5',pan:'#f5f5f5'},{c1:'#2f6fc4',c2:'#f5f5f5',pan:'#2f6fc4'},{c1:'#1fa3a0',c2:'#22303a',pan:'#22303a'},{c1:'#f3f3f3',c2:'#c9a227',pan:'#dedede'}];
 function balon(c,x,y,r=3,f=0){R(c,'#0004',x-r,y+r-1,r*2+1,2);El(c,'#fff',x,y,r,r);R(c,'#222',x-1+(f&1),y-1+(f>>1&1),2,2)}
-function cara(c,q){if(VE[q]){R(c,{dv:'#a9c8ff',sa:'#7fc6a4',ma:'#7fd1c0',mi:'#3fa34d',yy:'#e9c9a0',pt:'#f0a35e'}[q],0,0,40,40);c.save();c.translate(19,69);c.scale(2.1,2.1);vec(c,0,0,q,0);c.restore();return}const f=(k,x,y,w,h)=>R(c,k,x,y,w,h);const bg={o:'#ffd23f',m:'#3fa34d',c:'#ff7bac',b:'#1f55b5',d:'#53d17c'}[q]||'#4a3d8f';f(bg,0,0,40,40);
+function cara(c,q){if(q=='na'){const f=(k,x,y,w,h)=>R(c,k,x,y,w,h),p='#2a1b16',p2='#4a3228',pi='#f3c6a6',s='#dba184';f('#ffb3c8',0,0,40,40);f('#ffc6d6',0,0,40,14);
+    f(p,28,14,6,24);f(p2,30,17,2,19);f('#d7263d',27,13,6,3);
+    f('#17171b',4,32,32,8);f('#26262c',4,32,32,1);f(s,16,27,8,6);f(pi,15,31,10,2);
+    El(c,p,20,14,11,11);El(c,pi,20,18,9,11);f(pi,14,26,13,2);
+    f(p,10,5,21,4);f(p,10,9,5,3);f(p,26,9,5,3);f(p,10,12,2,4);f(p,29,12,2,4);f(p2,13,5,5,1);f(p2,23,5,5,1);f(p2,11,8,3,1);f(s,20,4,1,5);
+    f(pi,9,18,2,4);f(pi,30,18,2,4);f('#f2c14e',9,22,2,3);f('#f2c14e',30,22,2,3);f('#fff0b8',9,22,1,1);f('#fff0b8',30,22,1,1);
+    f(p,13,13,6,1);f(p,23,13,6,1);
+    for(const x of[13,23]){f('#17110f',x,16,6,1);f('#17110f',x==13?12:28,15,2,1);f('#fff',x,17,5,2);f('#7fa596',x+2,17,2,2);f('#1a1a1a',x+2,17,1,1)}
+    f('#f0a392',12,21,4,2);f('#f0a392',25,21,4,2);f(s,20,18,1,4);f(s,19,22,3,1);
+    f('#d9737f',17,25,8,1);f('#c95a69',18,26,6,1);f('#f0a3aa',19,25,3,1);
+    f('#f2c14e',16,31,1,2);f('#f2c14e',24,31,1,2);f('#f2c14e',17,33,1,2);f('#f2c14e',23,33,1,2);f('#f2c14e',18,35,5,1);f('#f2c14e',19,36,3,2);f('#fff0b8',19,36,1,1);return}if(VE[q]){R(c,{na:'#ffb3c8',dv:'#a9c8ff',sa:'#7fc6a4',ma:'#7fd1c0',mi:'#3fa34d',yy:'#e9c9a0',pt:'#f0a35e'}[q],0,0,40,40);c.save();c.translate(19,69);c.scale(2.1,2.1);vec(c,0,0,q,0);c.restore();return}const f=(k,x,y,w,h)=>R(c,k,x,y,w,h);const bg={o:'#ffd23f',m:'#3fa34d',c:'#ff7bac',b:'#1f55b5',d:'#53d17c'}[q]||'#4a3d8f';f(bg,0,0,40,40);
   if(q=='o'||q=='ob'){if(q=='ob')f('#7fb6ff',0,0,40,40);
     if(q=='o'){f('#26262c',3,31,34,9);f('#17171b',3,35,34,1);f('#c9c7c2',9,28,22,5);f('#a9a9b0',10,31,20,1);f('#a9a9b0',19,33,2,7)}else{f('#1f55b5',5,31,30,9);for(const x of[7,15,23,31])f('#a31545',x,31,4,9)}
     f(P3,16,27,9,4);El(c,PI,20,19,9,10);f(PI,10,18,2,5);f(PI,29,18,2,5);
@@ -167,7 +178,7 @@ const lim=v=>Math.max(0,Math.min(5,v));
 function oculta(){for(const i of['hud','reg','ini','hub','tel','dlg','fin'])$(i).hidden=true;$('noti').innerHTML='';$('toast').style.opacity=0;toT=0;$('stick').hidden=true;inp.x=inp.y=0;pid=null}
 
 /* ====== DIÁLOGOS Y PANTALLAS ====== */
-const NOM={o:'Ortu',ob:'Ortu',m:'Míster',c:'Chica de la disco',b:'Ojeador del Barça',d:'David y Samuel',dv:'David',sa:'Samuel',ma:'Mariola',mi:'Míster',yy:'La iaia Vicky',pt:'Pilotari'};
+const NOM={o:'Ortu',ob:'Ortu',m:'Míster',b:'Ojeador del Barça',d:'David y Samuel',dv:'David',sa:'Samuel',ma:'Mariola',na:'Naiara',mi:'Míster',yy:'La iaia Vicky',pt:'Pilotari'};
 function habla(d,cb,ops){oculta();$('dlg').hidden=false;let i=0;const s=()=>{const n=d[i++];if(!n){$('dlg').hidden=true;return cb()}cara($('cara').getContext('2d'),n[0]);$('quien').textContent=NOM[n[0]];$('txt').textContent=n[1];fx(n[0]=='o'?7:n[0]=='c'?14:2);const o=$('ops');o.innerHTML='';
   const L=i==d.length&&ops?ops:[['Seguir',s]];L.forEach(([t,f],k)=>{const b=document.createElement('button');b.textContent=t;if(L.length>1&&!k)b.className='sec';b.onclick=()=>{audio();f()};o.append(b)})};s()}
 function fin(q,t,p,b,cb,b2,cb2){oculta();cara($('fc').getContext('2d'),q);$('ft').textContent=t;$('fp').textContent=p;$('fb').textContent=b;$('fb').onclick=cb;$('fb2').hidden=!b2;$('fb2').textContent=b2||'';$('fb2').onclick=cb2||null;$('fin').hidden=false}
@@ -181,17 +192,18 @@ const blo=(x,y,w,h,v=1)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)SOL[j][i]=
 blo(8,7,7,5);blo(15,8,3,4);blo(18,10,4,2);blo(1,7,5,3);blo(1,12,4,3);blo(19,14,4,3);blo(1,17,5,3);blo(8,17,5,3);blo(15,18,8,2);blo(18,4,4,3);blo(11,13,1,1);blo(1,23,6,2);blo(1,27,6,2);blo(9,23,1,7);blo(22,23,1,7);blo(10,29,12,1);blo(9,22,5,1);blo(17,22,6,1);
 for(const[x,y]of[[6,5],[8,5],[13,5],[2,5],[23,8],[7,21]])if(x<PW-1)SOL[y][x]=1;
 const SIT=[{k:'casa',x:3.5,y:20.4},{k:'disco',x:10.5,y:20.4},{k:'campo',x:15.5,y:23}];
-const GEN=[{k:'dv',x:13.5,y:14.2},{k:'sa',x:7,y:15.6},{k:'ma',x:16.5,y:13.2},{k:'mi',x:18.6,y:21.6},{k:'yy',x:20.3,y:12.9},{k:'pt',x:13.6,y:18.6}];
+const GEN=[{k:'dv',x:13.5,y:14.2},{k:'sa',x:7,y:15.6},{k:'ma',x:16.5,y:13.2},{k:'mi',x:18.6,y:21.6},{k:'yy',x:20.3,y:12.9},{k:'pt',x:13.6,y:18.6},{k:'na',x:6.9,y:19}];
 const BOT=[[21.5,8.2],[8,28],[2.5,11]],LUG=[[8,12,8,3,"Plaça de l'Església"],[18,12,5,2,'El llavador'],[16,6,7,2,'Ermita de Sant Sebastià'],[14,20,9,2,'El trinquet'],[9,23,14,7,'El camp de futbol'],[0,22,8,8,'Les vinyes']];
-const CH={dv:[['Hoy quedas y hacemos algo?','Venga, pero prontito, que entreno.'],['Hoy almorzamos en el bar?','Un bocata de los grandes y voy.'],['Si ganáis, el almuerzo lo pago yo.','Pues ve sacando la cartera.']],
+const CH={na:[['¡A por ellos, amor! Hoy marcas seguro.','El primer gol va para ti.'],['Te voy a animar desde la grada. ¡Tú puedes con todos!','Si estás tú, juego el doble de bien.'],['Pase lo que pase, estoy súper orgullosa de ti. ¡Ánimo!','Contigo no me para nadie.']],
+ dv:[['Hoy quedas y hacemos algo?','Venga, pero prontito, que entreno.'],['Hoy almorzamos en el bar?','Un bocata de los grandes y voy.'],['Si ganáis, el almuerzo lo pago yo.','Pues ve sacando la cartera.']],
  sa:[['Hoy almorzamos en el bar?','Si invitas tú, voy corriendo.'],['Hoy quedas y hacemos algo?','Después del partido, lo que quieras.'],['Si fichas por el Barça, me debes una camiseta.','Te doy dos.']],
  ma:[['Tienes cara de haber dormido dos horas.','Tres.'],['Bebe agua y duerme. Te lo digo como enfermera.','¿Y como amiga?'],['Si te lesionas, a mí no me llames a las seis de la mañana.','Te llamo a las siete.']],
  mi:[['A las siete aquí. A las SIETE.','Clavado, míster.'],['Te has perdido dos entrenamientos.','Es que ya soy muy bueno.'],['Mira el móvil, Ortu. Hazme caso por una vez.','¿Qué móvil?']],
  yy:[['estas muy flaco? Comes bien?','Que sí, iaia, que como por tres.'],['Ya has comido?','Dos veces, iaia.'],['Llévate una chaqueta, que luego refresca.','Si voy a correr, iaia.']],
  pt:[['Aquí se juega a pilota, no a eso tuyo del pie.','Con la mano también soy muy bueno.'],['¿Hacemos una partida?','Me da miedo dejarte mal.'],['Si llegas al Barça, di que eres del pueblo.','Lo primero que diga.']]};
 // la víspera de la prueba
-const SUERTE={dv:['Suerte, Ortu. Pase lo que pase, para nosotros ya eres un crack.','Gracias, hermano.'],sa:['Suerte, Ortu. Te lo mereces un montón.','Cuando vuelva, entramos a Fornite a celebrarlo.'],ma:['Suerte, Ortu. Estoy muy orgullosa de ti.','Para, que me vas a hacer llorar.'],mi:['Suerte, Ortu. Ha sido un orgullo entrenarte.','Gracias por no rendirte conmigo, míster.'],yy:['Suerte, Ortu, cariño. Yo ya sabía que ibas a llegar lejos.','Te quiero, iaia.'],pt:['Suerte en la prueba chaval','Gracias. Lo primero que diré es que soy del pueblo.']};
-const REG={dv:['reg','+1 regate para el partido'],sa:['mo','+1 moral'],ma:['en','+1 energía'],mi:['fo','+1 forma']};
+const SUERTE={na:['Mañana lo vas a conseguir, amor. Yo lo sé desde el primer día.','Te quiero. El gol de mañana es tuyo.'],dv:['Suerte, Ortu. Pase lo que pase, para nosotros ya eres un crack.','Gracias, hermano.'],sa:['Suerte, Ortu. Te lo mereces un montón.','Cuando vuelva, entramos a Fornite a celebrarlo.'],ma:['Suerte, Ortu. Estoy muy orgullosa de ti.','Para, que me vas a hacer llorar.'],mi:['Suerte, Ortu. Ha sido un orgullo entrenarte.','Gracias por no rendirte conmigo, míster.'],yy:['Suerte, Ortu, cariño. Yo ya sabía que ibas a llegar lejos.','Te quiero, iaia.'],pt:['Suerte en la prueba chaval','Gracias. Lo primero que diré es que soy del pueblo.']};
+const REG={na:['mo','+2 moral',2],dv:['reg','+1 regate para el partido'],sa:['mo','+1 moral'],ma:['en','+1 energía'],mi:['fo','+1 forma']};
 function hub(){oculta();esc='pue';modo=1;$('hub').hidden=false;if(!P)P={x:(S.x||3.5)*T,y:(S.y||21)*T,d:0,f:0};
   const vis=S.sem==3;$('ht').textContent=vis?'La víspera':PART[S.sem].l;$('hp').textContent=vis?'A casa':S.ac?`Planes ${S.ac}`:'¡A jugar!';$('ab').textContent=S.unread.length?`Móvil (${S.unread.length})`:'Móvil';$('ab').disabled=!S.ac&&!vis;
   [S.fo,S.en,S.mo].forEach((v,i)=>$('s'+i).innerHTML=[0,1,2,3,4].map(k=>`<s class="${k<v?'on':''}"></s>`).join(''));
@@ -200,13 +212,13 @@ function hub(){oculta();esc='pue';modo=1;$('hub').hidden=false;if(!P)P={x:(S.x||
 function gasta(){S.ac--;guarda();hub()}
 const pide=(t,b,f)=>habla([['o',t]],0,[['Ahora no',hub],[b,f]]);
 const descansa=()=>{S.en=lim(S.en+2);S.res=0;habla([['o',['Hoy, sofá. El descanso también es entrenar.','Diez horas del tirón. Me ha sonado el móvil 14 veces y ni idea.','Siesta de futbolista. De tres horas.'][S.sem%3]]],gasta)};
-const fiesta=()=>habla([['o','Una y a casa.'],['d','(Todos sabemos que no va a ser una y a casa)'],['o',LIGAR],['c',['¿Eso te ha funcionado alguna vez?','¿Otra vez tú? Al menos baila mejor de lo que ligas.','Nominada a irme a casa. Venga, un baile.'][S.sem%3]]],disco);
+const fiesta=()=>habla([['o','Una y a casa.'],['d','(Todos sabemos que no va a ser una y a casa)'],['o',['Una canción y me voy. Bueno, dos.','Me ponen mi canción y ya no respondo.','He venido a bailar y a nada más.'][S.sem%3]]],disco);
 function toca(o){lock=o;P.f=0;S.x=P.x/T;S.y=P.y/T;
   if(S.sem==3&&!CH[o.k])return o.k=='casa'?pide('¿Me voy ya a dormir? Mañana es la prueba con el Barça.','Entrar en casa',noche):habla([['o',o.k=='disco'?'No, no, no. Hoy no. Mañana me la juego.':'La de veces que me he caído aquí… Mañana, en Barcelona.']],hub);
   if(o.k=='casa')return S.ac?pide('Mi casa. ¿Me echo un rato? Recupero energía.','Descansar',descansa):habla([['o','Ahora no, que hay partido.']],hub);
   if(o.k=='disco')return S.ac?pide('La disco del pueblo. Una y a casa. Sube la moral, pero el partido lo jugaré con resaca.','Salir de fiesta',fiesta):habla([['o','Ni de broma. Bueno… No. Hay partido.']],hub);
   if(o.k=='campo')return S.ac?pide('El campo. ¿Entreno un rato? Sube la forma y cansa un poco.','Entrenar',()=>{oculta();entrena()}):pide(`Partido contra ${PART[S.sem].n}.`,'Jugar',partido);
-  const q=S.sem==3?SUERTE[o.k]:CH[o.k][S.sem%3],id=o.k+S.sem,b=!S.hab[id]&&REG[o.k];S.hab[id]=1;habla([[o.k,q[0]],['o',q[1]]],()=>{if(b){if(b[0]=='reg')S.bot++;else S[b[0]]=lim(S[b[0]]+1)}guarda();hub();if(S.sem==3&&!S.hab.todos&&GEN.every(x=>S.hab[x.k+3])){S.hab.todos=1;S.mo=5;guarda();hub();fx(12,16,19,24,28);toast('Todo el pueblo está contigo. Moral a tope',3)}else if(b){fx(12,16,19);toast(b[1],1.8)}})}
+  const q=S.sem==3?SUERTE[o.k]:CH[o.k][S.sem%3],id=o.k+S.sem,b=!S.hab[id]&&REG[o.k];S.hab[id]=1;habla([[o.k,q[0]],['o',q[1]]],()=>{if(b){if(b[0]=='reg')S.bot++;else S[b[0]]=lim(S[b[0]]+(b[2]||1))}guarda();hub();if(S.sem==3&&!S.hab.todos&&GEN.every(x=>S.hab[x.k+3])){S.hab.todos=1;S.mo=5;guarda();hub();fx(12,16,19,24,28);toast('Todo el pueblo está contigo. Moral a tope',3)}else if(b){fx(12,16,19);toast(b[1],1.8)}})}
 $('ab').onclick=()=>{audio();if(S.ac||S.sem==3)movil()};
 $('pa2').onclick=()=>{S.x=P.x/T;S.y=P.y/T;guarda();fin('o','Pausa','Tómate tu tiempo. Ortu lo hace.','Seguir',hub,'Salir al inicio',casa)};
 const libre=(x,y)=>{const a=Math.floor(x/T),b=Math.floor(y/T);return a>=0&&b>=0&&a<PW&&b<PH&&!SOL[b][a]};
@@ -266,7 +278,7 @@ function movil(){oculta();esc='tel';$('tel').hidden=false;const m=$('ms');m.inne
     q.forEach((n,i)=>setTimeout(()=>{add('Para '+n,RESP[n][S.sem%RESP[n].length],'yo');fx(12+i*3)},i*650));
     setTimeout(()=>{add(oj?'Míster':q.includes('Samuel')?'Samuel':'David',oj?'A entrenar no, Ortu. ¡A LA PRUEBA DEL BARÇA!':'HA CONTESTADO. Pantallazo ya.',oj?'ojo':'');fx(12,16,19);sal()},q.length*650+400)});
   bo('Luego contesto',()=>{add('','(Ortu ha dejado el móvil boca abajo)','yo');add('Samuel','En visto. Otra vez.');S.unread=[...S.unread.filter(u=>u[2]),['Samuel','Que te hemos visto en línea'],['David','ORTUUUUUU'],['Míster','¿Vienes o pongo a otro?'],['Samuel','Entras o qué?'],['David','?????']];sal()},'sec')}
-function noche(){esc='hub';modo=1;const T=[['d','Ortu, esta noche salimos. ¿Te vienes?'],['d','Va el grupo entero. Hasta el que nunca sale.'],['d','Está la chica de la disco. Pregunta por «el de las nominaciones».']];let i=0;S.res=S.fie=0;
+function noche(){esc='hub';modo=1;const T=[['d','Ortu, esta noche salimos. ¿Te vienes?'],['d','Va el grupo entero. Hasta el que nunca sale.'],['d','Ponen tu canción. Te guardamos sitio en la pista.']];let i=0;S.res=S.fie=0;
   const p=()=>i<3?habla([T[i]],0,[['Una y a casa',()=>{S.res=S.fie=1;S.en=1;guarda();habla([['o','Una y a casa…'],['o','Son las siete de la mañana. La prueba es a las diez.']],partido)}],['Hoy no, tengo la prueba',()=>{i++;p()}]]):habla([['o','He dicho que no. Tres veces.'],['d','¿Quién eres tú y qué has hecho con Ortu?'],['m','Descansa, chaval. Mañana te la juegas.']],()=>{S.en=5;guarda();partido()});
   habla([['b','Mañana a las diez, en Barcelona. Descansa bien esta noche.'],['o','Tranquilo. Me acuesto pronto.']],p)}
 
@@ -314,7 +326,7 @@ function cuenta(){$('h1').textContent=`Aciertos ${D.ok}`;$('h2').textContent=`Fa
 function falla(l,q){D.ma++;D.co=0;D.bad[l]=.35;D.fx.push({l,t:.7,k:0});shake=.12;if(ac&&ac.state=='running')nota(hz(-3),ac.currentTime,.16,.3,'sawtooth');cuenta()}
 function pulsa(l){if(esc!='disco'||pausa||D.t<0)return;let b=null;for(const n of D.n)if(!n.e&&n.l==l&&Math.abs(n.t-D.t)<.25&&(!b||n.t<b.t))b=n;
   if(b){b.e=1;D.ok++;D.co++;D.hit[l]=.2;D.fx.push({l,t:.6,k:1});fx(24+l*3);cuenta();if(D.co%8==0)toast(D.co==8?frase():'¡Racha de '+D.co+'!',1)}else{D.ex++;falla(l)}}
-function finDisco(){const p=(D.ok-D.ex*.5)/D.tot;S.mo=lim(S.mo+(p>.6?2:1));S.en=lim(S.en-2);S.res=S.fie=1;habla([['c',p>.7?'Oye, pues bailas bien. Apunta mi número y escríbeme.':p>.4?'No está mal. Escríbeme, anda.':'Me has pisado cuatro veces. Pero escríbeme.'],['o','Hecho. Mañana sin falta.'],['d','(No le ha escrito)'],['o','Son las siete. Qué dolor de cabeza.']],gasta)}
+function finDisco(){const p=(D.ok-D.ex*.5)/D.tot;S.mo=lim(S.mo+(p>.6?2:1));S.en=lim(S.en-2);S.res=S.fie=1;habla([['o',p>.7?'Me han hecho corro. He bailado mejor que juego.':p>.4?'No ha estado mal. Me duelen los pies.':'Me he pisado yo solo cuatro veces.'],['o','Son las siete. Qué dolor de cabeza.']],gasta)}
 
 /* ====== BUCLE ====== */
 const key={};let drag=null;
@@ -384,7 +396,7 @@ function rDisco(){const b=D.t>0?(D.t/SPB)%1:0,c=Math.floor(Math.max(0,D.t)/SPB);
   R(g,'#888',89,0,2,28);El(g,'#c9d3e8',90,38,11,11);for(let i=0;i<9;i++)R(g,(i+c)%3?'#8fa3c9':'#fff',82+i%3*6,31+Math.floor(i/3)*5,4,3);
   for(let i=0;i<6;i++)for(let j=0;j<4;j++)R(g,['#7c2ea8','#a31545','#1f55b5','#2b1f66'][(i+j+c)%4],i*30,y+14+j*16,29,15);
   for(let i=0;i<4;i++)tio(g,[20,48,134,162][i],y+18-(1-b)*3,{kit:{c1:['#53d17c','#ffd23f','#ff7bac','#fff'][i],c2:'#0002',pan:'#223'},pelo:['#1d1712','#8a5a2b','#2b1a3a','#c9a45a'][i],p2:'#0002',f:c+i&1});
-  g.save();g.translate(70,y+66);g.scale(2,2);tio(g,0,-(1-b)*2,{calle:1,f:c&3,brazo:c&1,izq:c>>1&1});g.restore();g.save();g.translate(114,y+66);g.scale(2,2);tio(g,0,-(1-b)*2,{kit:{c1:'#7c2ea8',c2:'#c46be8',pan:'#2b1a3a'},pelo:'#2b1a3a',p2:'#4b3160',largo:1,f:c+1&3});g.restore();
+  {g.fillStyle='#ffd23f33';g.beginPath();g.ellipse(90,y+66,40,9,0,0,6.3);g.fill()}g.save();g.translate(90+[-9,0,9,0][c&3]*b,y+68);g.scale(2.5,2.5);tio(g,0,-(1-b)*3,{calle:1,f:c&3,brazo:c&1,izq:c>>1&1});g.restore();
   const t0=y+80,ly=H-58;R(g,'#0009',0,t0,W,H);for(let l=0;l<3;l++){const k=['#ff7bac','#ffd23f','#53d17c'][l],x=l*60;R(g,'#ffffff18',x,t0,1,H);if(D.hit[l])R(g,k+'55',x+1,t0,59,H);if(D.bad[l])R(g,'#e5202f77',x+1,t0,59,H);R(g,k,x+8,ly-9,44,2);R(g,k,x+8,ly+9,44,2);R(g,k,x+8,ly-9,2,20);R(g,k,x+50,ly-9,2,20)}
   for(const n of D.n){if(n.e==1)continue;const ny=ly-(n.t-D.t)*(ly-t0)/CAE;if(ny<t0||ny>H+8)continue;if(n.e==2){R(g,'#6b6780',n.l*60+11,ny-6,38,13);R(g,'#e5202f',n.l*60+11,ny-1,38,3);continue}R(g,['#ff7bac','#ffd23f','#53d17c'][n.l],n.l*60+11,ny-6,38,13);R(g,'#ffffff88',n.l*60+11,ny-6,38,3)}
   for(const f of D.fx){const x=f.l*60+30,y=ly-22-(.7-f.t)*22;if(f.k){for(const[a,b]of[[-7,0],[-5,2],[-3,4],[-1,2],[1,0],[3,-2],[5,-4],[7,-6]]){R(g,'#0d3a1c',x+a-1,y+b-1,5,6);}for(const[a,b]of[[-7,0],[-5,2],[-3,4],[-1,2],[1,0],[3,-2],[5,-4],[7,-6]])R(g,'#7dff9f',x+a,y+b,3,4)}else{for(let i=-8;i<=8;i+=2){R(g,'#3a0710',x+i-1,y+i-1,6,6);R(g,'#3a0710',x+i-1,y-i-1,6,6)}for(let i=-8;i<=8;i+=2){R(g,'#ff3b4d',x+i,y+i,4,4);R(g,'#ff3b4d',x+i,y-i,4,4)}}}}
