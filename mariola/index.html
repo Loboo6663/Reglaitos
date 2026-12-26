@@ -294,6 +294,7 @@ const caraZ=(c,h=0,hoja=0)=>{const f=(k,x,y,w,e)=>R(c,k,x,y,w,e);f(hoja?'#ffb65c
     if(h>2){f(PE,9,24,3,l-6);f(PE,29,24,3,l-6);f(P2,10,26,1,6);f(P2,30,25,1,7)}if(hoja)for(let i=0;i<8;i++)f(i&1?'#57c267':'#2f8f45',7+i*3,8-(i&1)*2,4,4)};
 
 /* ====== MURLA DE NOCHE ====== */
+let zona='';const LUG=[[8,12,8,3,"Plaça de l'Església"],[18,12,5,2,'La font'],[16,6,7,2,'Ermita de Sant Sebastià'],[14,20,9,2,'El trinquet'],[9,23,14,7,'El camp de futbol'],[0,22,8,8,'Les vinyes'],[8,20,5,2,'La farmàcia']];
 const PW=24,PH=31;const SOL=[];for(let y=0;y<PH;y++)SOL.push(Array.from({length:PW},(_,x)=>x==0||x==PW-1||y<5||y==PH-1?1:0));
 const blo=(x,y,w,h,v=1)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)SOL[j][i]=v};
 // iglesia, torre, lavadero, casas, casa de Ortu, disco, trinquet, ermita, viñas
@@ -501,6 +502,7 @@ function upd(dt){ti+=dt;
     if(o.k=='c'){B.n++;fx(12,16,19,24);chispa(o.x,o.y,'#7fd1c0',14);hud();if(B.n>=5)ganaBoss();else{nuevo=true;toast(['Un trozo. La foto sale fatal','Dos. Ya se lee tu nombre','Tres. «Estatura:»… mejor no','¡Cuatro! ¡Falta uno!'][B.n-1],1.8)}return false}
     if(o.k=='E'){if(L.got>=L.nv){gana();return true}if(toastT<=0)toast('No me voy sin mis vinilos',1.5)}return true});
   if(est!='play')return;if(nuevo)trozo();
+  if(L.t=='mur'){const a=P.x/T,b=P.y/T,q=LUG.find(l=>a>=l[0]&&a<l[0]+l[2]&&b>=l[1]&&b<l[1]+l[3]),n=q?q[4]:'';if(n!=zona&&toastT<=0){zona=n;if(n)toast(n,1.5)}}
   for(const o of L.ge){const d=Math.hypot(o.x-P.x,o.y-P.y);if(o.lk){if(d>26)o.lk=0;continue}if(o.ok||d>16)continue;o.lk=1;return ayuda(o)}
   if(cie>0&&(cie-=dt)<=0)toast('Los elfos vuelven a buscarte',1.5);if(mie>0)mie-=dt;
   // proyectiles
